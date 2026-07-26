@@ -14,11 +14,8 @@ def jdate(value):
     if not value:
         return ''
     
-    # اگر مقدار از نوع datetime.date یا datetime.datetime است
     try:
-        # تبدیل به jdatetime
         jalali_date = jdatetime.date.fromgregorian(date=value)
         return jalali_date.strftime('%Y/%m/%d')
     except (ValueError, TypeError, AttributeError):
-        # اگر خطا رخ داد، مقدار اصلی را برگردان
         return str(value)
